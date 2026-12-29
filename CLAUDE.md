@@ -9,7 +9,7 @@ Plain HTML, CSS and JavaScript. No npm, no build step. Code is in Git; `films/` 
 
 ## Moving between computers
 - Code, pictures and short clips sync through a private GitHub repository: https://github.com/Aakashvishwakarma-AI/aakash-portfolio-v2 Pull before starting; commit and push when finishing. Keep the repository private.
-- `films/` (46 files, 829 MB) is left out of Git because GitHub blocks files over 100 MB. A copy is on the SanDisk drive "Dedomena" in `Portfolio Website Films/films`.
+- `films/` (47 files, 838 MB) is left out of Git because GitHub blocks files over 100 MB. A copy is on the SanDisk drive "Dedomena" in `Portfolio Website Films/films`.
 - On a new computer: clone the repository to that computer, not to the SanDisk, then copy that `films` folder into the project. Without it most films in About will not play.
 - When films are added or changed, update the copy on the SanDisk too.
 - If Git reports a conflict, show Aakash both versions and ask. Never force-push.
@@ -28,7 +28,7 @@ Plain HTML, CSS and JavaScript. No npm, no build step. Code is in Git; `films/` 
 | header.js, header.css | Work / About / Contact glass header; contact links in `CONTACT` at the top |
 | mac.js, kaam.js | Laptop scroll flight into the work page, typing screen on the laptop |
 | work.js, work.css, work-data.js, work/ | Work page with 10 glass folders; Influencer opens first |
-| about.js, about.css, films.js, about/, films/ | Dynamic Island and film player (50 films, about 830 MB) |
+| about.js, about.css, films.js, about/, films/ | Dynamic Island and film player (50 films, about 840 MB) |
 | tools/portable.py | Builds the offline zip: `python3 tools/portable.py tools "<output>.zip"` |
 
 `WORK_TOP()`, `LANDED` and `RIDE()` are shared by mac.js, work.js and header.js.
@@ -44,7 +44,6 @@ Adding a film needs: its shape `r` in films.js, `about/cN.webp` in that shape, a
 
 ## Still to do
 - Contact links are empty: ask Aakash for them. Do not fill in an email address without asking.
-- "Narmata Reel" (v10) is still a 6 s preview. The original is on the portfolio drive in `Portfolio Videos/03 Influencer Shoots/Videos`.
 - Not checked: swiping the folder dock on a touch screen, and the phone dock after its last spacing change. Safari also needs a check.
 
 ## Before publishing
@@ -55,3 +54,4 @@ Adding a film needs: its shape `r` in films.js, `about/cN.webp` in that shape, a
 ## Latest changes
 - 2026-12-28: film player with 50 films, Dynamic Island preview, offline zip.
 - 2026-12-29: notes, Mac preview setup and Git added.
+- 2026-12-29: full "Narmata Reel" (29 s, with sound) added as `films/v10.mp4` in place of the 6 s preview; also copied to the SanDisk.
