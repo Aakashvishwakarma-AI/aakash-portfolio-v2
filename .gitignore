@@ -1,0 +1,9 @@
+# Films are too large for GitHub. They travel on the SanDisk drive.
+/films/
+
+.DS_Store
+._*
+Thumbs.db
+__pycache__/
+*.zip
+.claude/settings.local.json

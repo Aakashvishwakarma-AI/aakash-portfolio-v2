@@ -1,0 +1,24 @@
+/* Header: liquid glass buttons. header.js moves the glass, this file styles what sits in it */
+.bar{--h:48px;position:fixed;z-index:21;left:4vw;top:calc(clamp(16px,2vw,32px) + 10px);height:var(--h);font-size:16px;font-weight:500;letter-spacing:-.01em;transition:opacity .4s}
+.loading .bar,.naming .bar,.bar.wait{opacity:0;pointer-events:none}
+.bar>canvas{position:absolute;pointer-events:none}
+.bar .fog{position:absolute;left:0;top:0;pointer-events:none;-webkit-backdrop-filter:blur(9px) saturate(1.7);backdrop-filter:blur(9px) saturate(1.7)}
+.bar .fog.deep{-webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7)}
+.bar .go{position:absolute;left:0;top:0;height:var(--h);padding:0;border:0;border-radius:99px;background:none;color:var(--ink);font:inherit;letter-spacing:inherit;cursor:pointer;overflow:clip;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.bar .go:focus{outline:none}.bar .go:focus-visible,.panel a:focus-visible,.panel button:focus-visible{outline:2px solid #1d6fe0;outline-offset:2px}
+.go span{position:absolute;left:50%;top:50%;translate:-50% -50%;white-space:nowrap;opacity:0;filter:blur(9px);scale:.86;transition:opacity .16s,filter .2s,scale .2s}
+.go span.on{opacity:1;filter:none;scale:1;transition:opacity .34s .13s,filter .4s .13s,scale .45s .1s cubic-bezier(.2,1.3,.4,1)}
+.go svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.panel{position:absolute;left:0;top:0;overflow:hidden;visibility:hidden}
+.panel.open{visibility:visible}
+.panel article{position:absolute;left:0;top:0;padding:26px;opacity:0;filter:blur(12px);pointer-events:none;visibility:hidden;transition:opacity .14s,filter .18s,visibility 0s .18s}
+.panel article.on{opacity:1;filter:none;pointer-events:auto;visibility:visible;transition:opacity .4s .17s,filter .45s .17s}
+.panel h2{font-size:28px;line-height:1.1;font-weight:600;letter-spacing:-.03em;margin-bottom:12px}
+.panel p{font-size:16px;line-height:1.5;color:var(--label)}
+.panel .me{float:right;width:112px;height:112px;object-fit:cover;object-position:50% 0;margin:0 0 8px 16px;border-radius:26px;background:linear-gradient(#cfd6e2,#8e99ad)}
+.panel .see{display:inline-block;margin-top:18px;height:42px;padding:0 20px;border:0;border-radius:99px;background:var(--ink);color:var(--paper);font:600 15px/42px var(--sans);cursor:pointer}
+.panel li{list-style:none}.panel ul{padding:0;margin-top:14px}.panel li a{display:flex;justify-content:space-between;gap:20px;padding:12px 0;color:var(--ink);text-decoration:none;font-size:16px;border-top:1px solid var(--line)}.panel li span{color:var(--mute)}
+.bar.plain .fog{background:var(--page);box-shadow:inset 0 0 0 1px var(--line)}
+@media (max-width:700px),(orientation:portrait) and (max-width:900px){.bar{--h:44px;left:16px;top:calc(clamp(16px,2vw,32px) + 36px);font-size:15px}.panel article{padding:22px}.panel .me{width:88px;height:88px;border-radius:22px}.bar{letter-spacing:-.015em}}
+@media (prefers-reduced-transparency:reduce){.bar .fog{background:var(--page);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-reduced-motion:reduce){.go span,.go span.on,.panel article,.panel article.on{filter:none;scale:1;transition:opacity .2s}}

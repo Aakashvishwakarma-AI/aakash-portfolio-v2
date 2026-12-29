@@ -1,0 +1,101 @@
+/* About. A Dynamic Island at the top of the screen grows into a small player under the cursor, and opens into the film player over the page. */
+.isle{position:fixed;z-index:31;left:50%;top:0;width:190px;height:38px;border:0;padding:0;border-radius:99px;background:#000;color:#fff;cursor:pointer;overflow:hidden;font:600 14px/1 var(--sans);letter-spacing:-.01em;-webkit-tap-highlight-color:transparent;box-shadow:0 6px 20px rgba(0,0,0,.22),inset 0 0 0 1px rgba(255,255,255,.09);transition:opacity .4s;will-change:width,height,transform}
+.isle:focus{outline:none}.isle:focus-visible{outline:2px solid #1d6fe0;outline-offset:4px}
+.is-open{position:absolute;inset:0;z-index:1;border:0;padding:0;background:none;border-radius:inherit;cursor:pointer}.is-open:focus{outline:none}.isle:has(.is-open:focus-visible){outline:2px solid #1d6fe0;outline-offset:4px}
+.is-pill{position:absolute;inset:0;opacity:var(--in,1)}
+.is-pill img{position:absolute;left:.45em;top:50%;height:calc(100% - .9em);max-height:32px;width:auto;aspect-ratio:1;translate:0 -50%;border-radius:50%;object-fit:cover;object-position:50% 0;background:#3a3f4a}
+.is-pill b{position:absolute;left:50%;top:50%;translate:-50% -50%;font-weight:600;white-space:nowrap}
+.isle i{position:absolute;right:1em;top:50%;width:18px;height:14px;translate:0 -50%;display:flex;align-items:center;justify-content:space-between}
+.isle i u{width:3px;height:100%;border-radius:2px;background:linear-gradient(#ffd089,#ff6b4a);transform:scaleY(.3);animation:isle 1s ease-in-out infinite alternate}.isle i u:nth-child(2){animation-duration:.7s}.isle i u:nth-child(3){animation-duration:.85s}.isle i u:nth-child(4){animation-duration:.6s}
+@keyframes isle{to{transform:scaleY(1)}}
+.loading .isle,.naming .isle,.isle.off{opacity:0;pointer-events:none}.isle.gone{visibility:hidden}
+/* The small player inside the island. --tint is a pale colour taken from the film */
+.im{position:absolute;left:50%;top:0;z-index:2;width:400px;height:192px;translate:-50% 0;transform-origin:50% 0;opacity:var(--im,0);visibility:hidden;pointer-events:none;--tint:#cfe6fb;letter-spacing:-.01em}.isle.big:not(.gone) .im{visibility:visible}.im>:not(.im-pic),.im::before{opacity:var(--ch,1)}
+.im-pic{position:absolute;inset:0;width:100%;height:100%}.im::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(0,0,0,.06) 62%),linear-gradient(transparent 45%,rgba(0,0,0,.5))}
+.im>:not(.im-pic){position:absolute;z-index:2}.im svg{display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.im-me{left:18px;top:18px;width:27px;height:27px;border-radius:50%;object-fit:cover;object-position:50% 0;background:var(--tint);box-shadow:0 0 0 1.5px var(--tint)}
+.im-tag{right:18px;top:18px;display:flex;align-items:center;gap:6px;height:28px;padding:0 13px 0 9px;border-radius:14px;background:var(--tint);color:#10151b;font-weight:500;font-size:13.5px;transition:background .6s}.im-tag svg{width:17px;height:17px}
+.im-t{left:18px;top:79px;width:262px;margin:0;text-shadow:0 1px 10px rgba(0,0,0,.35)}.im-t b{display:block;font-weight:500;font-size:18px;line-height:23px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.im-t span{display:block;font-weight:400;font-size:15px;line-height:20px;color:rgba(255,255,255,.72)}
+.im button{border:0;padding:0;background:none;color:#fff;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}.isle.big .im button,.isle.big .im input{pointer-events:auto}.im button:focus,.im input:focus{outline:none}.im button:focus-visible,.im-line:has(:focus-visible){outline:2px solid #fff;outline-offset:3px;border-radius:12px}
+.im .im-play{position:absolute;right:18px;top:74px;width:52px;height:52px;border-radius:18px;background:var(--tint);color:#10151b;display:grid;place-items:center;transition:background .6s,border-radius .35s cubic-bezier(.3,1.6,.5,1),scale .35s cubic-bezier(.3,1.9,.5,1)}.im-play:hover{scale:1.05}.im-play:active{scale:.93}.im-play svg{width:28px;height:28px;fill:currentColor;stroke:none}.isle.still .im-play{border-radius:26px}
+.im-play .pl,.isle.still .im-play .pa{opacity:0}.isle.still .im-play .pl{opacity:1}
+.im-row{left:15px;right:18px;bottom:15px;display:flex;align-items:center;gap:20px}.im-row svg{width:24px;height:24px}.im-row button{transition:scale .35s cubic-bezier(.3,1.9,.5,1),opacity .2s}.im-row button::before{content:"";position:absolute;inset:-9px}.im-row button:hover{scale:1.12}.im-row button:active{scale:.88}
+.im-row [data-im=next] path{fill:currentColor}.im-row [data-im=sound]:not([aria-pressed=true]),.im-row [data-im=repeat]:not([aria-pressed=true]){opacity:.62}.im-row .on,.im-row [aria-pressed=true] .no{display:none}.im-row [aria-pressed=true] .on{display:inline}
+.im-line{position:relative;flex:1;height:24px;margin-right:4px}.im-line canvas{position:absolute;inset:0;width:100%;height:100%}.im-line input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+@media (max-width:899px){.isle{font-size:12.5px}.isle i{width:15px;height:11px}}
+
+.about{position:fixed;inset:0;z-index:30;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;color:var(--ink);visibility:hidden}.about::-webkit-scrollbar{display:none}
+.about.on{visibility:visible}
+/* The page behind goes dark and takes its light from the film that is playing */
+.ab-sur{position:fixed;inset:0;opacity:0;cursor:pointer;background:#070708;overflow:hidden}
+.lp-glow{position:absolute;inset:-6%;width:112%;height:112%;filter:saturate(1.8) brightness(1.25);-webkit-mask:radial-gradient(75% 80% at 62% 38%,#000 0,rgba(0,0,0,.5) 45%,transparent 100%);mask:radial-gradient(75% 80% at 62% 38%,#000 0,rgba(0,0,0,.5) 45%,transparent 100%)}
+/* The player: the film fills a card, its neighbours wait behind it, the details sit below, and the dock stands on its own. Sizes are in em, set by about.js */
+.ab-card{position:relative;margin:0 auto;color:#f5f5f7;--dim:rgba(235,235,245,.6);--rim:rgba(255,255,255,.55)}
+.lp-c::after,.lp-strip::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;background:linear-gradient(180deg,var(--rim),rgba(255,255,255,.13) 35%,rgba(255,255,255,.1) 70%,rgba(255,255,255,.3));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.ab-black{position:absolute;inset:0;background:#000;pointer-events:none;z-index:200}
+.lp-stage,.lp-foot,.lp-dock{opacity:var(--c,1)}.lp-foot,.lp-dock{transform:translateY(calc(var(--up,0px)*-1));translate:0 calc((1 - var(--c,1))*1.6em)}
+.ab-card button,.ab-card a{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+.ab-card :focus{outline:none}.ab-card :focus-visible{outline:2px solid #6db3ff;outline-offset:3px}
+.ab-card svg{display:block;width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* The deck. Every film is a card; about.js turns them like a carousel */
+.lp-stage{position:relative;perspective:110em}.lp-deck{position:absolute;inset:0;perspective:110em}
+.lp-c{position:absolute;left:50%;top:50%;border-radius:2em;overflow:hidden;background:#000 center/cover;cursor:pointer;box-shadow:0 1.8em 4em rgba(0,0,0,.5)}
+.lp-c canvas,.ab-film{position:absolute;inset:0;width:100%;height:100%}.ab-film{object-fit:contain;transition:opacity .25s}.ab-film.wait{opacity:0;transition:none}
+.lp-c::before{content:"";position:absolute;inset:0;z-index:2;background:#000;opacity:var(--shade,0);pointer-events:none}
+/* Everything you press sits on the film. It fades away while the film plays and nobody moves the mouse */
+.lp-ui{position:absolute;left:50%;top:50%;z-index:150;border-radius:2em;overflow:hidden;pointer-events:none;transition:opacity .25s}.lp-ui button,.lp-ui input{pointer-events:auto}.swing .lp-ui{opacity:0}.swing .lp-ui *{pointer-events:none!important}
+/* Close, sound and full screen, as the three buttons of a Mac window */
+.ab-lights{transition:opacity .45s;position:absolute;left:1.6em;top:1.5em;display:flex;align-items:center;gap:.8em;height:1.6em}
+.ab-lights button{position:relative;width:1.5em;height:1.5em;border-radius:50%;display:grid;place-items:center;color:rgba(40,10,0,.66);box-shadow:inset 0 .06em .1em rgba(255,255,255,.6),0 0 0 .5px rgba(0,0,0,.3);transition:scale .35s cubic-bezier(.3,1.9,.5,1)}.ab-lights button::after{content:"";position:absolute;inset:-.8em -.4em}
+.ab-lights button:hover{scale:1.14}.ab-lights button:active{scale:.92}.ab-lights .red{background:#ff5f57}.ab-lights .amber{background:#febc2e}.ab-lights .green{background:#28c840}
+.ab-lights svg{width:1.12em;height:1.12em;stroke-width:2.2}.ab-lights .no,.ab-lights .mute .on{display:none}.ab-lights .mute .no{display:inline}
+.hush .ab-lights .amber{opacity:.45}
+.lp-bar{position:absolute;left:0;right:0;bottom:0;padding:5em 1.9em 1.3em;background:linear-gradient(transparent,rgba(0,0,0,.28) 35%,rgba(0,0,0,.72));transition:opacity .45s,translate .45s}.rest .lp-bar{opacity:0;translate:0 .8em}.rest .ab-lights{opacity:0}.rest .lp-ui *{pointer-events:none!important}.rest .lp-c{cursor:none}
+.lp-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:.2em}.lp-time{font-weight:400;font-size:.92em;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}.lp-time span:first-child{color:#fff}.lp-end{display:flex;justify-content:flex-end;gap:1.3em}
+.lp-bar input{display:block;width:100%;height:1.5em;-webkit-appearance:none;appearance:none;margin:0;background:none;cursor:pointer;touch-action:pan-y;--v:0%}
+.lp-bar input::-webkit-slider-runnable-track{height:.28em;border-radius:1em;background:linear-gradient(90deg,#fff var(--v),rgba(255,255,255,.28) var(--v))}.lp-bar input::-moz-range-track{height:.28em;border-radius:1em;background:linear-gradient(90deg,#fff var(--v),rgba(255,255,255,.28) var(--v))}
+.lp-bar input::-webkit-slider-thumb{-webkit-appearance:none;width:.9em;height:.9em;margin-top:-.31em;border-radius:1em;background:#fff;box-shadow:0 .1em .4em rgba(0,0,0,.4);transition:scale .25s}.lp-bar input:active::-webkit-slider-thumb{scale:1.35}.lp-bar input::-moz-range-thumb{width:.9em;height:.9em;border:0;border-radius:1em;background:#fff}
+.lp-i{position:relative;color:rgba(255,255,255,.75)!important;transition:color .25s,scale .35s cubic-bezier(.3,1.9,.5,1)}.lp-i::before{content:"";position:absolute;inset:-.6em}.lp-i:hover{color:#fff!important}.lp-i:active,.lp-k:active{scale:.85}.lp-i[aria-pressed=true]{color:#fff!important}
+.lp-i[data-do=like][aria-pressed=true] svg{fill:#ff4d5e;stroke:#ff4d5e;animation:like .5s cubic-bezier(.3,1.9,.5,1)}@keyframes like{0%{scale:.5}}
+.lp-keys{display:flex;align-items:center;gap:1.7em}
+.lp-k{position:relative;transition:scale .35s cubic-bezier(.3,1.9,.5,1)}.lp-k::before{content:"";position:absolute;inset:-.5em}.lp-k:hover{scale:1.12}.lp-k svg{width:1.95em;height:1.95em}
+.lp-play{width:3.7em;height:3.7em;border-radius:50%;background:#f5f5f7!important;color:#0a0a0c!important;display:grid;place-items:center;transition:scale .35s cubic-bezier(.3,1.9,.5,1)}.lp-play:hover{scale:1.06}.lp-play:active{scale:.92}.lp-play svg{width:2em;height:2em;fill:currentColor;stroke:none}
+.lp-play .pa,.lp-play .pl{transform-box:view-box;transform-origin:50% 50%;transition:opacity .22s,scale .35s cubic-bezier(.3,1.6,.5,1)}.lp-play .pl,.paused .lp-play .pa{opacity:0;scale:.4}.paused .lp-play .pl{opacity:1;scale:1}
+.lp-i[data-do=repeat]::after{content:"";position:absolute;left:50%;bottom:-.45em;width:.24em;height:.24em;margin-left:-.12em;border-radius:50%;background:#fff;scale:0;transition:scale .3s cubic-bezier(.3,1.9,.5,1)}.lp-i[data-do=repeat][aria-pressed=true]::after{scale:1}
+/* Name and details, below the film */
+.lp-foot{display:flex;align-items:center;justify-content:space-between;gap:1.5em;height:4.4em;margin-top:1.1em;padding:0 .6em}.lp-who{flex:1;min-width:0}
+.lp-name{position:relative;height:2.35em}.lp-name h3{position:absolute;left:0;top:0;max-width:100%;font-weight:600;font-size:1.85em;line-height:1.25;letter-spacing:-.022em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ab-card p.t{font-weight:400;font-size:1em;line-height:1.42;color:var(--dim)}p.t i{font-style:normal}
+.ab-so{display:flex;gap:.7em;flex:none}.so{display:grid;place-items:center;width:2.6em;height:2.6em;border-radius:.78em;color:#fff!important;box-shadow:inset 0 .06em .06em rgba(255,255,255,.4),0 .15em .5em rgba(0,0,0,.3);transition:translate .35s cubic-bezier(.3,1.9,.5,1),scale .35s cubic-bezier(.3,1.9,.5,1)}.so:hover{translate:0 -.2em;scale:1.1}.so:active{scale:.94}.so svg{width:1.65em!important;height:1.65em!important;stroke:#fff;stroke-width:1.8}
+.so.instagram{background:radial-gradient(circle at 28% 105%,#ffd776 8%,#fd5b3f 42%,#d6249f 66%,#5b51d8 100%)}.so.linkedin{background:#0a66c2}.so.whatsapp{background:#25c15b}.so.email{background:linear-gradient(#5bb8ff,#1c78f0)}
+/* The dock for changing film, on its own below the player: pictures stand on a glass bar and grow under the cursor, and the film that is playing stays popped up */
+.lp-dock{position:relative;width:min(100%,60em);margin:1.6em auto 0}.lp-strip{position:relative;height:5em;border-radius:1.7em;background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.06));box-shadow:0 1em 2.6em rgba(0,0,0,.35);cursor:pointer}
+.lp-roll{position:absolute;inset:-2.4em 0 0;border-radius:0 0 1.7em 1.7em;overflow:auto hidden;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-x;-webkit-user-select:none;user-select:none;-webkit-mask:linear-gradient(90deg,transparent .4em,#000 2.6em,#000 calc(100% - 2.6em),transparent calc(100% - .4em));mask:linear-gradient(90deg,transparent .4em,#000 2.6em,#000 calc(100% - 2.6em),transparent calc(100% - .4em))}.lp-roll::-webkit-scrollbar{display:none}.lp-in{position:relative;height:100%}.lp-strip.grab{cursor:grabbing}
+.lp-tip{position:absolute;left:0;bottom:calc(100% + 2em);z-index:3;padding:.45em .85em;border-radius:1em;background:rgba(30,30,34,.92);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 .4em 1.2em rgba(0,0,0,.4);font-weight:500;font-size:.88em;line-height:1.2;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}.lp-tip.on{opacity:1}
+.lp-track{position:absolute;inset:0;pointer-events:none}.lp-track i{position:absolute;left:0;bottom:.85em;border-radius:.8em;background:center/cover;transform-origin:50% 100%;box-shadow:0 .3em .9em rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.18)}
+.lp-track u{position:absolute;left:0;bottom:.3em;width:.3em;height:.3em;margin-left:-.15em;border-radius:50%;background:#fff}
+.lp-hit{position:absolute;inset:0;display:flex;padding:0 var(--pad)}.lp-hit button{flex:1;border-radius:1.6em}.lp-hit button:focus-visible{outline-offset:-4px}
+/* Phone and small windows: the same player, stacked */
+.slim .lp-stage,.slim .lp-deck{perspective:60em}.slim .lp-c,.slim .lp-ui{border-radius:1.4em}.slim .ab-lights{gap:1em}.slim .lp-play{width:2.9em;height:2.9em}
+/* A tall film has little width, so its buttons stand in rows */
+:is(.slim,.tall) .ab-lights{left:1.1em;top:1em}:is(.slim,.tall) .lp-bar{top:0;padding:0 1em .7em;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(transparent,rgba(0,0,0,.72)) bottom/100% min(60%,11em) no-repeat}:is(.slim,.tall) .lp-row{margin-top:0;grid-template-columns:1fr}:is(.slim,.tall) .lp-keys{gap:1.05em;justify-content:center}:is(.slim,.tall) .lp-end{position:absolute;right:1.1em;top:1em;gap:1.2em}:is(.slim,.tall) .lp-time{position:absolute;left:1.35em;bottom:6.2em;font-size:.8em}.tall:not(.slim) .lp-time{bottom:7.6em}
+.slim .lp-foot{display:block;height:auto;margin-top:1.3em;padding:0 .3em}.slim p.t i{display:none}.slim p.t span{display:block}.slim .ab-so{margin-top:1.1em}.slim .lp-dock{margin-top:2.6em}.slim .lp-strip{height:4.4em;border-radius:1.4em}.slim .lp-roll{top:-2em}.slim .lp-track i{border-radius:.65em}
+@media (max-height:740px){.tall.slim .lp-keys{gap:.55em}.tall.slim .ab-lights{gap:.7em}.tall.slim .lp-end{gap:.8em}}
+/* Contact pop-up */
+.cmodal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(10,10,20,.25);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .25s}
+.cmodal.on{opacity:1}
+.ccard{position:relative;width:min(460px,100%);padding:clamp(26px,3vw,38px);color:var(--ink);border-radius:36px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);box-shadow:inset 0 1.5px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.6),0 30px 70px rgba(0,0,0,.3);transform-origin:var(--ox,50%) var(--oy,50%)}
+.night .ccard{background:rgba(34,36,46,.74);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.12),0 30px 70px rgba(0,0,0,.5)}
+.ccard h3{font:600 clamp(26px,2.6vw,34px)/1.08 var(--sans);letter-spacing:-.03em;margin:0 40px .4em 0}.ccard>p{font:400 15px/1.5 var(--sans);color:var(--label);margin-bottom:20px}
+.ccard ul{list-style:none;padding:0;display:grid;gap:10px}
+.ccard li a,.ccard li span.row{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:14px 18px;border-radius:18px;background:rgba(130,135,160,.14);color:inherit;text-decoration:none;font:500 15px/1.3 var(--sans)}
+.ccard li a:hover{background:rgba(130,135,160,.26)}.ccard li em{font-style:normal;color:var(--mute);overflow:hidden;text-overflow:ellipsis}
+.cclose{position:absolute;right:16px;top:16px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(130,135,160,.2);color:inherit;font-size:20px;line-height:1;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.isle i u{animation:none}}
+/* The hero character's speech bubbles, in clear glass */
+.ouch,.say{position:absolute;left:var(--hx);top:var(--hy);pointer-events:none;white-space:nowrap;opacity:0;scale:.2;transition:opacity .12s,scale .45s cubic-bezier(.3,1.9,.5,1);color:#fff;border-radius:18px;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6);border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 24px rgba(0,0,0,.2)}
+.ouch{margin:calc(var(--u)*-5.4) 0 0 calc(var(--u)*-.2);padding:.55em .9em;font:700 calc(var(--u)*1.05)/1 var(--sans)}
+.say{margin:calc(var(--u)*-5.6) 0 0 calc(var(--u)*-4.4);padding:.7em 1em;font:600 calc(var(--u)*.78)/1.2 var(--sans)}
+.home .ouch,.home .say{color:var(--ink)}
+.ouch::after,.say::after{content:"";position:absolute;bottom:-8px;width:14px;height:14px;background:inherit;border-right:inherit;border-bottom:inherit;rotate:45deg;border-radius:0 0 4px 0}.ouch::after{left:24%}.say::after{left:62%}
+.ouchy .ouch,.saying .say{opacity:1;scale:1}
